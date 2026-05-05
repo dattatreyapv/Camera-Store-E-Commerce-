@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Camera Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#131313",
+                    "tertiary-fixed": "#d4e3ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "primary": "#ffb59e",
+                    "on-surface": "#e5e2e1",
+                    "surface-variant": "#353534",
+                    "on-surface-variant": "#e6beb2",
+                    "on-secondary-fixed": "#3a0b00",
+                    "on-tertiary-container": "#002a53",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary-fixed-variant": "#004785",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed-dim": "#a5c8ff",
+                    "on-primary-container": "#521300",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#ff9b7c",
+                    "on-primary-fixed": "#3a0b00",
+                    "on-secondary": "#5e1700",
+                    "on-primary-fixed-variant": "#852400",
+                    "secondary-fixed-dim": "#ffb59e",
+                    "secondary-container": "#842602",
+                    "surface-container": "#201f1f",
+                    "primary-fixed-dim": "#ffb59e",
+                    "on-tertiary": "#00315e",
+                    "surface-dim": "#131313",
+                    "on-secondary-fixed-variant": "#842602",
+                    "primary-fixed": "#ffdbd0",
+                    "surface-container-highest": "#353534",
+                    "tertiary-container": "#2592ff",
+                    "surface-tint": "#ffb59e",
+                    "outline-variant": "#5c4037",
+                    "outline": "#ac897e",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#313030",
+                    "tertiary": "#a5c8ff",
+                    "primary-container": "#ff5719",
+                    "secondary": "#ffb59e",
+                    "on-background": "#e5e2e1",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error": "#690005",
+                    "on-primary": "#5e1700",
+                    "on-tertiary-fixed": "#001c3a",
+                    "secondary-fixed": "#ffdbd0",
+                    "inverse-primary": "#ad3200",
+                    "surface": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+        .font-technical { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center px-12 py-6 w-full">
+<div class="text-2xl font-black text-[#E5E2E1] tracking-tighter font-headline">LENS &amp; SENSOR</div>
+<div class="hidden md:flex items-center gap-8 font-label tracking-wider uppercase text-sm">
+<a class="text-[#FF5719] border-b-2 border-[#FF5719] pb-1 hover:text-[#FFB59E] transition-colors duration-200" href="#">Cameras</a>
+<a class="text-[#E5E2E1] pb-1 hover:text-[#FFB59E] transition-colors duration-200" href="#">Lenses</a>
+<a class="text-[#E5E2E1] pb-1 hover:text-[#FFB59E] transition-colors duration-200" href="#">Lighting</a>
+<a class="text-[#E5E2E1] pb-1 hover:text-[#FFB59E] transition-colors duration-200" href="#">Accessories</a>
+<a class="text-[#E5E2E1] pb-1 hover:text-[#FFB59E] transition-colors duration-200" href="#">Support</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-[#E5E2E1] hover:text-primary transition-colors">shopping_cart</button>
+<button class="material-symbols-outlined text-[#E5E2E1] hover:text-primary transition-colors">account_circle</button>
+</div>
+</nav>
+<main class="pt-32 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Product Hero Section: Gallery & Purchase -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24">
+<!-- Gallery Column -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-low aspect-square mb-4 overflow-hidden group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Professional high-end mirrorless camera body with premium magnesium alloy finish, side-lit with dramatic orange highlights, clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH26glLfvJ0v6W2xPl2KamAHSNywVpfVPuQF64HRRDWDP1Eq0gBkQkK5St9i-jJxups-QZMQUqG30QStoBeYK4VEibPcMYwayRkaGSz6cwY5TdCLGkcfm-sVDJT6kU5fQhdfYe2K3ahPNRBDeQl24w8qRtTToXAANXNj1AUzGW_RQ-wJnG4l1VLao6j-YzwAmTg36sjhxgPY6KQWQbhtbS6g-T23b72zGvD7rPdAcglD6Zzo9LJOLpQAeqNkk3ibIOCpF-eDMn_FI"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container aspect-square overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity" data-alt="Close up of a camera sensor and lens mount with technical copper contacts and high precision machining" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4pdECL5GAnQ9h6NYkkMQCKvi1SugukZw1KlVEXz16R_GGNAjQoqcYJoOCF9QmrVdckCJspIUVMuSpAtLIRZFPcrp_PP4O08qrW3BXz2DEv-IntnGVzQgJwtUwwahrwQiPB__iq1CypvPIJ7Ec65Fxwmljdut4XXbm3ZgAesGYMhRzBS7z3T3gJRRc6C6xBNCpwjeM--nerkqj5ys8IXeeWwE2XZevzOuMrbbZxM0mAUwlVcdt3FT7wit4Cibu9eTXZ5ELCU0b2yY"/>
+</div>
+<div class="bg-surface-container aspect-square overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity" data-alt="The back LCD screen of a professional camera showing a complex HUD interface with histograms and exposure levels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiCPFEPeK4OYAd6mfD3hz3k1XN4TQDjwJ9C6KU32To3zMKMuMKTFkiq9OgpxHvsdUCPFrOtRM8__0n-whD5uPZWjzX3J2gHIlBFfWoiz_YiqJK3myf80Rn_u1IeB6JS5rjlt946zkFawKKPawdr0Y7T86B7p0730xRnJwYKEJsiRnQBY6FIsUNJY-XuOtzyXNp6jnBBefgtEiNfwEBzVtn0b_B2KYJ5g7XMseBeCgKg64lPJrJBOwKdLEyiX3BUB6MQS0jWT0GZ8U"/>
+</div>
+<div class="bg-surface-container aspect-square overflow-hidden cursor-pointer border-b-2 border-primary-container">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity" data-alt="Macro detail of camera control dials and a shutter button made from knurled black metal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0t-BCc4EU5DVYWjZaDFhtAbONFB8rtTHcWw1MhBcJ51p6xBc0P_e8Wcxr5_XnH6_-nL8dIw_-5kQA8-gw0CMgjc8DkqgNLEpRwmwA0nnv_L2o-ttRbcC1djgnO_joZwZ1UMKhBORMiRmO1hB32Bok1D525TCzhqxjJb6e9c9pquK5heY_2LYEn-KZqIBDa8kq6KfntMmRl27Wmf1vXfnAwMYaXRWmg0k8r7fuz4Xwd1Rt6jiFvhkiI4zaGbqu6_bOHd2XUBX8kmU"/>
+</div>
+<div class="bg-surface-container aspect-square overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-opacity" data-alt="Side profile of a camera with multiple connectivity ports like HDMI and USB-C revealed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6T5BxW9oykZCgaWGWRQi37smMWbs9VeyaWGznr5WIz-2qI9jMoyNsBp-GOw0kvUsFB4CN31MSbf2tqetlySeUyKbzKuehpvdiMHOJANm_6nKCDJuBAg9rrRKWW3vxbjZ7J4jeQjfrhdy7XdqK7es7ZsSxA-rvaxTapq4qHnNcFNYDQhScQQiGYqWFZW9rKhwY0YdRQpGBs0Ch9Y1EMf_HeKcu27eyuC3Qitnm8iF8Tin_P3t1iud2NT328RPa1yBMAgpFOLOwb2s"/>
+</div>
+</div>
+</div>
+<!-- Detail Column -->
+<div class="lg:col-span-5 flex flex-col justify-center">
+<div class="mb-2">
+<span class="font-label text-xs tracking-[0.2em] text-primary-container font-bold uppercase">System Performance</span>
+</div>
+<h1 class="font-headline text-5xl md:text-6xl font-black mb-4 tracking-tighter text-on-surface">Alpha Precision Mark IV</h1>
+<div class="flex items-center gap-4 mb-8">
+<div class="flex text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label text-sm text-on-surface-variant">4.9 / 5.0 (2,450 Reviews)</span>
+</div>
+<div class="mb-10">
+<div class="text-4xl font-headline font-bold mb-2">$3,499.00</div>
+<p class="text-on-surface-variant font-body leading-relaxed max-w-md">
+                        The Alpha Precision Mark IV represents the pinnacle of optical engineering. Featuring a next-generation 61MP full-frame sensor and unmatched dynamic range, this instrument is designed for professionals who demand absolute fidelity in every pixel. Precision machined housing meets industry-leading AI autofocus.
+                    </p>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-10">
+<div class="p-4 bg-surface-container-low border-b-2 border-outline-variant/30">
+<div class="font-label text-[10px] text-primary tracking-widest uppercase mb-1">Resolution</div>
+<div class="font-headline text-lg">61.0 MEGAPIXELS</div>
+</div>
+<div class="p-4 bg-surface-container-low border-b-2 border-outline-variant/30">
+<div class="font-label text-[10px] text-primary tracking-widest uppercase mb-1">Video</div>
+<div class="font-headline text-lg">8K 60P HDR</div>
+</div>
+<div class="p-4 bg-surface-container-low border-b-2 border-outline-variant/30">
+<div class="font-label text-[10px] text-primary tracking-widest uppercase mb-1">Stabilization</div>
+<div class="font-headline text-lg">8.0 STOPS IBIS</div>
+</div>
+<div class="p-4 bg-surface-container-low border-b-2 border-outline-variant/30">
+<div class="font-label text-[10px] text-primary tracking-widest uppercase mb-1">Focus</div>
+<div class="font-headline text-lg">759 PT AF</div>
+</div>
+</div>
+<button class="w-full py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-label font-bold tracking-widest uppercase transition-all hover:brightness-110 active:translate-x-[1px] active:translate-y-[1px]">
+                    Add to Cart
+                </button>
+</div>
+</section>
+<!-- Technical Tabs Section -->
+<section class="mb-32">
+<div class="flex border-b border-outline-variant/20 mb-12">
+<button class="px-8 py-4 font-label text-sm tracking-widest uppercase border-b-2 border-primary-container text-primary">Technical Specs</button>
+<button class="px-8 py-4 font-label text-sm tracking-widest uppercase text-on-surface-variant hover:text-on-surface transition-colors">Shipping Logistics</button>
+<button class="px-8 py-4 font-label text-sm tracking-widest uppercase text-on-surface-variant hover:text-on-surface transition-colors">Warranty &amp; Service</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div class="space-y-6">
+<h3 class="font-headline text-2xl font-bold uppercase tracking-tight">System Core Specs</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-wider">Sensor Type</span>
+<span class="font-body text-sm font-medium">35mm full frame Exmor R CMOS</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-wider">ISO Sensitivity</span>
+<span class="font-body text-sm font-medium">100–32000 (Expandable to 50–102400)</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-wider">Storage Slots</span>
+<span class="font-body text-sm font-medium">Dual CFexpress Type A / SD UHS-II</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-wider">Connectivity</span>
+<span class="font-body text-sm font-medium">USB-C 3.2, Full HDMI, WiFi 6E</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 border-l-4 border-primary-container">
+<h3 class="font-headline text-2xl font-bold uppercase tracking-tight mb-4">Master Machinist Warranty</h3>
+<p class="text-on-surface-variant font-body mb-6">
+                        Every Mark IV comes with our 5-year Precision Guarantee. This includes annual sensor calibration, mechanical shutter inspection, and 24/7 priority technical support for active production environments.
+                    </p>
+<a class="text-tertiary font-label text-xs uppercase tracking-[0.1em] hover:underline" href="#">Download Service Manual (PDF)</a>
+</div>
+</div>
+</section>
+<!-- Customer Reviews (Bento Style) -->
+<section class="mb-32">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline text-4xl font-black tracking-tighter uppercase">Field Reports</h2>
+<button class="font-label text-xs text-primary-container font-bold border-b border-primary-container pb-1 hover:text-primary transition-colors">Submit Report</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Review 1 -->
+<div class="bg-surface-container p-8 flex flex-col justify-between">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2 italic">"Unmatched Dynamic Range"</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            I've used every flagship mirrorless on the market. The Mark IV's ability to hold detail in the highlights is technically superior to anything else I've tested.
+                        </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-label text-[10px] font-bold">MK</div>
+<span class="font-label text-[10px] uppercase tracking-widest">Marcus Kane | Commercial Director</span>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between md:scale-105 border border-primary-container/20">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2 italic">"The Ultimate Workflow Tool"</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            The dual processor architecture makes the UI feel invisible. No lag, instant focus, and the ergonomics of the knurled dials are perfect for glove operation.
+                        </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center font-label text-[10px] font-bold text-on-primary">SA</div>
+<span class="font-label text-[10px] uppercase tracking-widest">Sarah Al-Fayed | NatGeo Explorer</span>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container p-8 flex flex-col justify-between">
+<div>
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2 italic">"Precision Personified"</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            The build quality feels like a precision medical instrument. It's heavy in all the right ways and the weather sealing has survived three blizzards.
+                        </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center font-label text-[10px] font-bold">DT</div>
+<span class="font-label text-[10px] uppercase tracking-widest">David Thorne | Studio Lead</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="bg-surface-container-lowest p-12 md:p-24 text-center mb-24 relative overflow-hidden border border-outline-variant/10">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-[120px]"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<span class="font-label text-xs tracking-[0.3em] text-primary uppercase mb-4 block">Intelligence Access</span>
+<h2 class="font-headline text-4xl font-black mb-6 tracking-tighter">JOIN THE PRECISION NETWORK</h2>
+<p class="text-on-surface-variant mb-10 font-body">Receive firmware updates, technical whitepapers, and exclusive early access to LENS &amp; SENSOR hardware.</p>
+<form class="flex flex-col md:flex-row gap-0 border-b border-outline-variant max-w-lg mx-auto">
+<input class="bg-transparent border-none focus:ring-0 w-full py-4 font-label text-xs tracking-widest text-on-surface uppercase placeholder:text-outline-variant" placeholder="OPERATOR EMAIL ADDRESS" type="email"/>
+<button class="bg-primary-container text-on-primary px-8 py-4 font-label text-xs font-bold tracking-[0.2em] uppercase hover:bg-primary transition-colors active:translate-y-[1px]">Transmit</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#5C4037]/20 bg-[#131313] flex flex-col md:flex-row justify-between items-start px-12 py-16 w-full gap-8">
+<div class="flex flex-col gap-4">
+<div class="font-['Space_Grotesk'] font-bold text-[#E5E2E1] text-xl">LENS &amp; SENSOR</div>
+<p class="font-['Inter'] text-sm text-[#E5E2E1]/60 max-w-xs">Engineered for the uncompromising professional. All systems calibrated to master standards.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-['Space_Grotesk'] text-xs font-bold text-[#FF5719] uppercase tracking-widest">Navigation</span>
+<a class="font-['Inter'] text-sm text-[#E5E2E1]/60 hover:text-[#A5C8FF] transition-opacity duration-300" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-sm text-[#E5E2E1]/60 hover:text-[#A5C8FF] transition-opacity duration-300" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-['Space_Grotesk'] text-xs font-bold text-[#FF5719] uppercase tracking-widest">Support</span>
+<a class="font-['Inter'] text-sm text-[#E5E2E1]/60 hover:text-[#A5C8FF] transition-opacity duration-300" href="#">Shipping &amp; Returns</a>
+<a class="font-['Inter'] text-sm text-[#E5E2E1]/60 hover:text-[#A5C8FF] transition-opacity duration-300" href="#">Contact Technical Support</a>
+</div>
+</div>
+<div class="font-['Inter'] text-sm text-[#E5E2E1]/60 mt-8 md:mt-0 md:self-end">
+            © 2024 LENS &amp; SENSOR. ENGINEERED FOR PRECISION.
+        </div>
+</footer>
+</body></html>
